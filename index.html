@@ -24,11 +24,11 @@
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="leg-mixer.css?v=spot-silhouette-20261108a">
-    <link rel="stylesheet" href="home.css?v=scroll-sparks-20261108">
+    <link rel="stylesheet" href="home.css?v=mobile-hero-20261127">
     <script type="module" src="portfolio.js"></script>
     <script type="module" src="leg-mixer.js?v=spot-silhouette-20261108a"></script>
     <script type="module" src="hero-gears.js?v=copper-20261108"></script>
-    <script type="module" src="hero-portrait.js?v=copper-20261108"></script>
+    <script type="module" src="hero-portrait.js?v=mobile-hero-20261127"></script>
     <script type="module" src="hero-scroll.js?v=scroll-sparks-20261108"></script>
   </head>
   <body class="portfolio-home">
@@ -66,8 +66,11 @@
             <h1 id="hero-title">Atharva <span>Joshi</span></h1>
             <p class="hero-specialty">Mechanical design, product development, and mechatronics.</p>
             <p class="hero-lede">I’m completing a B.S. in Mechanical Engineering with a Mechatronics minor at Penn State. My work includes connector design, test fixtures, robotics, and engineering analysis.</p>
+            <p class="hero-mobile hero-mobile-role">Mechanical design &amp; mechatronics</p>
+            <p class="hero-mobile hero-mobile-availability">Seeking full-time roles · <span class="hero-availability-date">Available Feb 2027</span></p>
+            <p class="hero-mobile hero-mobile-summary">My work includes connector design, test fixtures, and a quadruped robot that adjusts its legs on a tilting surface.</p>
             <div class="hero-actions">
-              <a class="button button-primary" href="#selected-work">View selected projects <span aria-hidden="true">↓</span></a>
+              <a class="button button-primary" href="#selected-work"><span class="hero-project-label">View selected projects</span><span class="hero-mobile">View projects</span> <span aria-hidden="true">↓</span></a>
               <a class="button button-secondary" href="assets/Atharva_Joshi_Resume.pdf" target="_blank" rel="noopener">Resume <span aria-hidden="true">↗</span></a>
               <a class="hero-demo-link" href="#try-robot">Try the robot demo <span aria-hidden="true">↘</span></a>
             </div>
@@ -153,6 +156,10 @@
 
       <section class="section workbench" id="try-robot" aria-labelledby="workbench-title">
         <div class="shell">
+          <dl class="hero-mobile mobile-profile" aria-label="Current profile">
+            <div><dt>Education</dt><dd>B.S. Mechanical Engineering <span>Penn State University</span></dd></div>
+            <div><dt>Graduation</dt><dd>December 2026</dd></div>
+          </dl>
           <div class="robot-project-intro">
             <figure class="robot-project-photo">
               <a href="work/spotmicro/" aria-label="Read about my SpotMicro robot project"><img src="assets/spotmicro-robot.png" alt="My physical SpotMicro quadruped with its twelve servos, electronics, and wiring" width="1448" height="1086" loading="lazy"></a>
@@ -163,6 +170,7 @@
               <h2 id="workbench-title">Meet SpotMicro.</h2>
               <p>I integrated and calibrated this four-legged robot’s electronics and developed its pitch and roll leveling controller. On hardware, it adjusts its legs to respond to a tilting surface.</p>
               <a class="text-link" href="work/spotmicro/">Read the project and hardware tests <span aria-hidden="true">↗</span></a>
+              <a class="hero-mobile mobile-robot-link" href="#robot-controller">Try the robot demo <span aria-hidden="true">↓</span></a>
             </div>
           </div>
           <div class="robot-demo-intro"><h3>Try how its legs respond.</h3><p>The illustration below shows the leg-mixing logic used in this robot’s controller. Choose a side of the board to raise, then watch the legs and equations change.</p></div>
@@ -254,6 +262,10 @@
             <h2 id="contact-title">Contact</h2>
           </div>
           <a class="button button-light" href="mailto:atharvajosh@gmail.com">atharvajosh@gmail.com <span aria-hidden="true">↗</span></a>
+          <div class="hero-mobile mobile-contact-links" aria-label="Professional profiles">
+            <a href="https://www.linkedin.com/in/atharvajoshi2026" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/WarGodAKJ" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
       </section>
     </main>

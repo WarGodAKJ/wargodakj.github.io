@@ -16,7 +16,7 @@ if (frame) {
   const stop = () => { clearTimeout(timer); timer = 0; };
   const introDone = () => ['rotating', 'static', 'unavailable'].includes(hero.dataset.gearIntro)
     || !document.documentElement.classList.contains('hero-intro-pending');
-  const canPlay = () => ready && !reduced.matches && !hovering
+  const canPlay = () => ready && !compact.matches && !reduced.matches && !hovering
     && !keyboardFocus && inView && !document.hidden && !switching;
   const schedule = () => {
     stop();
@@ -100,7 +100,16 @@ if (frame) {
     clearTimeout(transitionTimer); switching = false;
     if (ready) render(); schedule();
   });
-  compact.addEventListener('change', () => { if (ready) render(); schedule(); });
+  compact.addEventListener('change', () => {
+    if (compact.matches) {
+      clearTimeout(transitionTimer);
+      switching = false;
+      showingWork = false;
+      projectIndex = 0;
+    }
+    if (ready) render();
+    schedule();
+  });
   document.addEventListener('visibilitychange', schedule);
   new IntersectionObserver(entries => { inView = entries[0].isIntersecting; schedule(); }, {threshold:.1}).observe(hero);
   frame.dataset.flipState = 'loading';
