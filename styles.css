@@ -1609,3 +1609,11 @@ a {
     animation-iteration-count: 1 !important;
   }
 }
+
+[data-assembly]{background:#e8ebee;color:var(--ink);display:flex;flex-direction:column;justify-content:center;min-width:0}
+[data-assembly] [role=group]{display:flex;gap:22px;padding:10px 6% 0}
+[data-assembly] button{font:600 15px var(--sans);min-height:44px;color:inherit;background:none;border:0;border-bottom:2px solid transparent;cursor:pointer;padding:0}
+[data-assembly] button[aria-pressed=true]{color:#983612;border-color:currentColor}
+[data-assembly] a{display:block;cursor:zoom-in}
+[data-assembly] img{width:100%;aspect-ratio:788/630;max-height:460px;object-fit:contain;padding:2% 5% 5%}
+@media(min-width:1025px){.supporting-grid:has(> :nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}

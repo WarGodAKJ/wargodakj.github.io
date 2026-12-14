@@ -1,4 +1,4 @@
-import { featuredProjects, supportingProjects } from "./data/projects.js";
+import { featuredProjects, supportingProjects } from "./data/projects.js?v=plc";
 
 const featuredContainer = document.querySelector("[data-featured-projects]");
 const supportingContainer = document.querySelector("[data-supporting-projects]");
@@ -18,11 +18,11 @@ if (featuredContainer) {
     .map(
       (project) => `
         <article class="featured-project" id="${project.id}">
-          <a class="project-media${project.mediaContain ? " is-contain" : ""}" href="${project.href}"${externalLinkAttributes(project.href)} aria-label="${project.linkLabel}: ${project.title}">
+          ${project.id==="te-connectivity" ? '<div data-assembly></div>' : `<a class="project-media${project.mediaContain ? " is-contain" : ""}" href="${project.href}"${externalLinkAttributes(project.href)} aria-label="${project.linkLabel}: ${project.title}">
             <img src="${project.cover}" alt="${project.coverAlt}" loading="lazy">
             <span class="project-number" aria-hidden="true">0${project.featuredRank}</span>
             <span class="project-status">${project.maturity}</span>
-          </a>
+          </a>`}
           <div class="project-copy">
             <p class="project-eyebrow">${project.eyebrow}</p>
             <h3>${project.title}</h3>
@@ -36,6 +36,8 @@ if (featuredContainer) {
     )
     .join("");
 }
+
+if (featuredContainer) import('./assembly.js');
 
 if (supportingContainer) {
   supportingContainer.innerHTML = supportingProjects

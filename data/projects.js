@@ -65,6 +65,21 @@ export const projects = [
     maturity: "Analysis complete"
   },
   {
+    id: "plc-production-line",
+    title: "PLC automated production line",
+    eyebrow: "Academic · Industrial automation",
+    projectType: "Academic",
+    summary: "Our team coordinated three PLCs in ProtoTwin. Starting the next punch cycle while the sorter was still running cut the time for ten pucks from 280 to 237 seconds.",
+    domains: ["Robotics & Mechatronics", "Manufacturing & DFM", "Analysis & Simulation"],
+    tools: ["CODESYS", "OPC UA", "ProtoTwin", "Ladder logic"],
+    cover: "assets/plc-cycle.png",
+    coverAlt: "A pick-and-place arm transfers a red puck as a white puck enters the press",
+    mediaContain: true,
+    supporting: true,
+    href: "work/plc-production-line/",
+    linkLabel: "See the run and controls"
+  },
+  {
     id: "amphenol",
     title: "Qualification hardware and root-cause analysis",
     eyebrow: "Professional · Test & reliability",

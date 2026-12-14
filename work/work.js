@@ -1,4 +1,4 @@
-import { projects } from "../data/projects.js";
+import { projects } from "../data/projects.js?v=plc";
 
 const library = document.querySelector("[data-project-library]");
 const domainFilters = document.querySelector("[data-domain-filters]");
