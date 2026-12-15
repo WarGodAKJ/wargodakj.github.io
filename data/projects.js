@@ -26,7 +26,6 @@ export const projects = [
     tools: ["Teensy", "C++ / Arduino", "MPU6050", "PCA9685"],
     cover: "assets/spotmicro-robot.png",
     coverAlt: "SpotMicro quadruped robot with integrated electronics and wiring",
-    supporting: true,
     href: "work/spotmicro/",
     linkLabel: "View case study",
     maturity: "Active development"
@@ -59,7 +58,6 @@ export const projects = [
     tools: ["Finite differences", "Gauss–Seidel SOR", "Radiation", "Sensitivity analysis"],
     cover: "assets/hencken-temperature-contour.png",
     coverAlt: "Axisymmetric temperature contour from the Hencken burner thermal model",
-    supporting: true,
     href: "work/hencken-burner/",
     linkLabel: "View case study",
     maturity: "Analysis complete"
@@ -100,6 +98,7 @@ export const projects = [
   },
   {
     id: "haptic-headset",
+    supportingRank: 3,
     title: "Multi-sensor haptic navigation headset",
     eyebrow: "Leadership · Assistive technology",
     projectType: "Research / Personal",
@@ -108,7 +107,6 @@ export const projects = [
     tools: ["Arduino Nano", "C++", "Ultrasonic sensing", "SolidWorks"],
     cover: "assets/project2-img.jpg",
     coverAlt: "Prototype haptic navigation headset with ultrasonic sensors",
-    supporting: true,
     href: "work/haptic-headset/",
     linkLabel: "View project"
   },
@@ -122,7 +120,6 @@ export const projects = [
     tools: ["MATLAB", "Simulink", "State space", "Model comparison"],
     cover: "assets/steadycam-response.png",
     coverAlt: "Response plot comparing the baseline and reduced-stiffness SteadyCam models",
-    supporting: true,
     href: "work/steadycam/",
     linkLabel: "View analysis"
   },
@@ -141,6 +138,7 @@ export const projects = [
   },
   {
     id: "braccio-kinematics",
+    supportingRank: 2,
     title: "5-DOF Braccio kinematics",
     eyebrow: "Academic · Robot kinematics",
     projectType: "Academic",
@@ -167,6 +165,7 @@ export const projects = [
   },
   {
     id: "tone-control",
+    supportingRank: 4,
     title: "Tone-control and karaoke mixer",
     eyebrow: "Academic · Analog electronics",
     projectType: "Academic",
@@ -180,6 +179,7 @@ export const projects = [
   },
   {
     id: "am-fea-research",
+    supportingRank: 1,
     title: "Additive-manufacturing FEA research",
     eyebrow: "Research · Finite-element analysis",
     projectType: "Research / Personal",
@@ -188,8 +188,8 @@ export const projects = [
     tools: ["Ansys", "Abaqus", "Mesh convergence", "LPBF"],
     cover: "assets/research_img_1.jpeg",
     coverAlt: "Finite-element analysis result from additive-manufacturing research",
-    href: "#experience",
-    linkLabel: "View research context"
+    href: "assets/research_img_1.jpeg",
+    linkLabel: "View full-size FEA result"
   }
 ];
 
@@ -197,4 +197,6 @@ export const featuredProjects = projects
   .filter((project) => project.featuredRank)
   .sort((a, b) => a.featuredRank - b.featuredRank);
 
-export const supportingProjects = projects.filter((project) => project.supporting);
+export const supportingProjects = projects
+  .filter((project) => project.supportingRank)
+  .sort((a, b) => a.supportingRank - b.supportingRank);

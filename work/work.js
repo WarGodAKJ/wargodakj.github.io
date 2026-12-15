@@ -1,4 +1,4 @@
-import { projects } from "../data/projects.js?v=amphenol";
+import { projects } from "../data/projects.js?v=additional";
 
 const library = document.querySelector("[data-project-library]");
 const domainFilters = document.querySelector("[data-domain-filters]");
