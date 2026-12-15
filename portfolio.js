@@ -1,4 +1,4 @@
-import { featuredProjects, supportingProjects } from "./data/projects.js?v=plc";
+import { featuredProjects, supportingProjects } from "./data/projects.js?v=amphenol";
 
 const featuredContainer = document.querySelector("[data-featured-projects]");
 const supportingContainer = document.querySelector("[data-supporting-projects]");

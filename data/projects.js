@@ -26,7 +26,7 @@ export const projects = [
     tools: ["Teensy", "C++ / Arduino", "MPU6050", "PCA9685"],
     cover: "assets/spotmicro-robot.png",
     coverAlt: "SpotMicro quadruped robot with integrated electronics and wiring",
-    featuredRank: 2,
+    supporting: true,
     href: "work/spotmicro/",
     linkLabel: "View case study",
     maturity: "Active development"
@@ -83,7 +83,7 @@ export const projects = [
   },
   {
     id: "amphenol",
-    title: "Mechanical integrity at Amphenol",
+    title: "Mechanical Integrity at Amphenol",
     eyebrow: "Professional · Test & reliability",
     projectType: "Professional",
     summary: "I designed a PCB fixture for shock and vibration tests and used torque and clamp-load measurements to investigate a fastening failure.",
@@ -92,9 +92,11 @@ export const projects = [
     cover: "assets/amphenol-fixture.jpeg",
     mediaContain: true,
     coverAlt: "Mechanical fixture used for printed-circuit-board vibration testing",
-    supporting: true,
+    featuredRank: 2,
+    outcome: "I traced the inconsistent clamp loads to differences in screw length and thread engagement and presented the measurements to the client.",
+    maturity: "Root cause identified",
     href: "work/amphenol/",
-    linkLabel: "View project"
+    linkLabel: "View case study"
   },
   {
     id: "haptic-headset",
