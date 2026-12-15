@@ -244,7 +244,7 @@
 .past-employers img{width:100px;height:32px;object-fit:contain}
 /* The TE artwork has 1px of transparent padding on each edge at this scale. */
 .past-employers a:first-of-type img{width:auto;height:34px;clip-path:inset(1px round 3px)}
-.past-employers a:last-child img{background:#fff;padding:4px 5px;width:95px;border-radius:3px}
+.past-employers a:nth-of-type(2) img{background:#fff;padding:4px 5px;width:95px;border-radius:3px}
 .past-employers a:hover img{opacity:.85}
 @media(max-width:1000px){
  .education-line strong{font-size:15px}
@@ -257,7 +257,7 @@
   .education-line{padding-block:16px;gap:10px}
   .education-line div>span{font-size:13px}
   .past-employers{margin-top:18px;font-size:14px;gap:20px}
-  .past-employers a:last-child img{width:88px;padding-inline:3px}
+  .past-employers a:nth-of-type(2) img{width:88px;padding-inline:3px}
 }
 @media(max-width:435px){
   .education-line strong{display:block;max-width:15ch;text-wrap:balance}
@@ -267,4 +267,35 @@
   .education-line strong{font-size:14px}
   .education-line div>span{font-size:12px}
   .past-employers{gap:14px}
+}
+
+.past-employers a:last-child img{width:112px;background:white;padding:4px 6px;border-radius:3px}
+@media(max-width:1000px){
+  .past-employers{gap:14px;flex-wrap:wrap}
+  .past-employers span{flex-basis:100%;margin-bottom:-10px}
+}
+.experience-layout{min-width:0}
+.experience-list{
+  min-width:0;grid-template-columns:none;grid-auto-flow:column;
+  grid-auto-columns:calc((100% - 28px)/2);overflow-x:auto;
+  scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;
+}
+.experience-list::-webkit-scrollbar{display:none}
+.experience-item{min-width:0;scroll-snap-align:start}
+.experience-controls:not([hidden]){
+  display:flex;align-items:center;gap:14px;justify-self:end;margin:-16px 0 -22px;
+  color:var(--white);font-variant-numeric:tabular-nums;font-size:14px;
+}
+.experience-controls button{
+  height:44px;width:44px;border:1px solid #73919c;background:none;
+  color:inherit;font-size:24px;line-height:1;cursor:pointer;border-radius:4px;
+}
+.experience-controls button:disabled{opacity:.4;cursor:default}
+.experience-controls button:enabled:hover{color:#efaa87;border-color:currentColor}
+.experience-controls input{accent-color:#efaa87;cursor:pointer;width:120px;height:44px;margin:0}
+@media(max-width:760px){
+  .experience-list{grid-auto-columns:100%;gap:16px}
+  .experience-meta{grid-template-columns:1fr}
+  .experience-controls:not([hidden]){justify-self:stretch;gap:12px}
+  .experience-controls input{flex:1;min-width:0}
 }

@@ -32,6 +32,7 @@
     <script type="module" src="hero-scroll.js?v=scroll-sparks-20261108"></script>
     <link rel="stylesheet" href="theme.css">
     <script src="theme.js"></script>
+    <script type="module" src="experience.js"></script>
   </head>
   <body class="portfolio-home">
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -93,6 +94,7 @@
               <span>Previously at</span>
               <a href="https://www.te.com/en/home.html" target="_blank" rel="noopener" aria-label="TE Connectivity homepage (opens in a new tab)"><img src="assets/te-connectivity-logo.svg" alt="TE Connectivity"></a>
               <a href="https://www.amphenol-cs.com/" target="_blank" rel="noopener" aria-label="Amphenol Communications Solutions homepage (opens in a new tab)"><img src="assets/amphenol-cs-logo.png" alt="Amphenol Communications Solutions"></a>
+              <a href="https://originlabs.psu.edu/" target="_blank" rel="noopener" aria-label="OriginLabs homepage (opens in a new tab)"><img src="assets/originlabs-logo.png" alt="OriginLabs"></a>
             </div>
           </div>
 
@@ -197,14 +199,20 @@
           <div class="experience-intro">
             <p class="eyebrow">Professional background</p>
             <h2 id="experience-title">Experience.</h2>
-            <p>Internships in connector product development and mechanical reliability.</p>
+            <p>Connector product development, mechanical reliability and fabrication equipment maintenance.</p>
           </div>
 
-          <div class="experience-list">
+          <div class="experience-controls" hidden>
+            <button type="button" aria-controls="roles" aria-label="Previous experience" disabled>←</button>
+            <input type="range" min="1" max="2" value="1" aria-label="Experience position" aria-controls="roles">
+            <span aria-live="polite"></span>
+            <button type="button" aria-controls="roles" aria-label="Next experience">→</button>
+          </div>
+          <div class="experience-list" id="roles" tabindex="0" role="region" aria-label="Employment history">
             <article class="experience-item">
               <div class="experience-logo"><img src="assets/te-connectivity-logo.svg" alt="TE Connectivity" loading="lazy"></div>
               <div class="experience-meta">
-                <span>2026</span>
+                <span>2026 Summer</span>
                 <span>Mechanical Engineering Intern</span>
               </div>
               <div>
@@ -220,7 +228,7 @@
             <article class="experience-item">
               <div class="experience-logo"><img src="assets/amphenol-cs-logo.png" alt="Amphenol Communications Solutions" loading="lazy"></div>
               <div class="experience-meta">
-                <span>2025</span>
+                <span>2025 Summer</span>
                 <span>Mechanical Integrity Engineering Intern</span>
               </div>
               <div>
@@ -230,6 +238,22 @@
                   <li>Fixture design</li><li>Root-cause analysis</li><li>Qualification</li>
                 </ul>
                 <a class="text-link" href="work/amphenol/">View internship projects <span aria-hidden="true">↗</span></a>
+              </div>
+            </article>
+
+            <article class="experience-item">
+              <div class="experience-logo"><img src="assets/originlabs-logo.png" alt="OriginLabs" loading="lazy"></div>
+              <div class="experience-meta">
+                <span>2024–2026</span>
+                <span>Lab Technician</span>
+              </div>
+              <div>
+                <h3>OriginLabs, Penn State</h3>
+                <p>I maintained, calibrated and repaired 30+ fabrication machines, including Trotec laser cutters and CNC equipment. Preventive checks and repair logs helped our team reduce unplanned downtime by about 25%.</p>
+                <ul class="inline-tags" aria-label="OriginLabs skills">
+                  <li>Preventive maintenance</li><li>Calibration</li><li>Fault isolation</li>
+                </ul>
+                <a class="text-link" href="https://originlabs.psu.edu/" target="_blank" rel="noopener">Visit OriginLabs <span aria-hidden="true">↗</span></a>
               </div>
             </article>
           </div>
