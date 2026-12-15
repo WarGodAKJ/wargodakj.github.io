@@ -28,14 +28,14 @@
   --line:#394b55;--line-light:#3d505a;
 }
 [data-theme=dark] .site-header{background:#10191f}
-[data-theme=dark] .portfolio-home .workbench{background:#15252d}
-[data-theme=dark] .hero-transition::before{background:linear-gradient(#102730,#15252d)}
+[data-theme=dark] .portfolio-home .workbench{background:#202f38}
+[data-theme=dark] .hero-transition::before{background:linear-gradient(180deg,#102730,#1e424d 42%,#263c46 70%,#202f38)}
 [data-theme=dark] :is(.featured-project,.library-card,.supporting-project,.type-filter select,.case-section.is-white,.result-card,.tolerance-case,.controller-detail-grid article,.module-grid.is-light .module-card,.spot-estimator,.image-viewer,.spot-test-grid>article){
   background:var(--surface);color:var(--ink)
 }
 [data-theme=dark] :is(.inline-tags li,.project-tags li,.image-viewer-caption a,.report td:last-child,.channel-map dd,.test-indicator){color:#a8d7dd}
 [data-theme=dark] :is(.spot-estimator-heading,.spot-test-grid .spot-test-limit){background:var(--paper-deep);border-color:var(--line)}
-[data-theme=dark] .portfolio-home .workbench .leg-mixer{box-shadow:none}
+[data-theme=dark] .portfolio-home .workbench .leg-mixer{box-shadow:clamp(5px,1vw,12px) clamp(5px,1vw,12px) 0 #0b161d;outline:1px solid #536e79;--white:#12212a;--metal:#2a414c}
 [data-theme=dark] .leg-mixer{
   --white:#1a2a32;--metal:#243840;--rule:1px solid var(--line);--muted:#c0ced2;--accent:#f3ad83;
 }

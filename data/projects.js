@@ -83,7 +83,7 @@ export const projects = [
   },
   {
     id: "amphenol",
-    title: "Connector qualification at Amphenol",
+    title: "Mechanical integrity at Amphenol",
     eyebrow: "Professional · Test & reliability",
     projectType: "Professional",
     summary: "I designed a PCB fixture for shock and vibration tests and used torque and clamp-load measurements to investigate a fastening failure.",
