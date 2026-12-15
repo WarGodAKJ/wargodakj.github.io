@@ -163,7 +163,7 @@
   .portfolio-home .hero-grid {
     max-width: 520px;
     padding-block: 26px 40px;
-    grid-template-columns: minmax(0, 1fr) clamp(84px, 28vw, 124px);
+    grid-template-columns: minmax(0, 1fr) clamp(102px, 33vw, 156px);
     grid-template-rows: auto auto;
     column-gap: 14px;
     row-gap: 0;
@@ -190,13 +190,8 @@
     font-weight: 600;
     line-height: 1.4;
   }
-  .portfolio-home .hero-portrait { grid-area: 1 / 2 / 3 / 3; width: 100%; margin: 0; align-self: center; transform: none; padding: 9px; }
-  .portrait-screw { width: 10px; height: 10px; }
-  .portrait-screw::after { inset: 2px; background-size: 1px 100%,100% 1px; }
-  .portrait-screw.is-top-left { left: 0; top: 0; }
-  .portrait-screw.is-top-right { right: 0; top: 0; }
-  .portrait-screw.is-bottom-left { left: 0; bottom: 0; }
-  .portrait-screw.is-bottom-right { right: 0; bottom: 0; }
+  .portfolio-home .hero-portrait { grid-area: 1 / 2 / 3 / 3; width: 100%; margin: 0; align-self: center; transform: none; padding: 3px; }
+  .portrait-screw { display:none; }
   .portfolio-home .hero-portrait::before { inset: -10px; }
   .portrait-collage { grid-template-columns: 1fr; grid-template-rows: 1fr; gap: 0; }
   .portrait-project { display: none; }
@@ -244,23 +239,24 @@
 }
 .education-line strong{font-size:17px;font-weight:600}
 .education-line div>span{display:block;font-size:15px;color:#c1d2d7;margin-top:4px}
-.past-employers{display:flex;gap:24px;align-items:center;margin-top:20px;color:#c1d2d7;font-size:15px}
+.past-employers{display:flex;gap:24px;align-items:center;margin-top:38px;color:#c1d2d7;font-size:15px}
 .past-employers a{display:flex;align-items:center;min-height:44px}
-.past-employers img{width:100px;height:32px;object-fit:contain;filter:brightness(0) invert(1);opacity:.85}
-.past-employers a:first-of-type img{width:79px;filter:none;opacity:1}
-.past-employers a:hover img{opacity:1}
+.past-employers img{width:100px;height:32px;object-fit:contain}
+.past-employers a:first-of-type img{width:79px}
+.past-employers a:last-child img{background:#fff;padding:4px 7px;width:112px}
+.past-employers a:hover img{opacity:.85}
 @media(max-width:1000px){
  .education-line strong{font-size:15px}
  .education-line div>span{font-size:14px}
 }
 @media(max-width:980px){
-  .grad-prefix{display:none}
+  .grad-prefix{display:block}
 }
 @media(max-width:760px){
   .education-line{padding-top:16px;gap:10px}
   .education-line div>span{font-size:13px}
-  .past-employers{margin-top:12px;font-size:14px;gap:20px}
-  .past-employers img{width:88px}
+  .past-employers{margin-top:28px;font-size:14px;gap:20px}
+  .past-employers a:last-child img{width:98px}
   .past-employers a:first-of-type img{width:68px}
 }
 @media(max-width:435px){
