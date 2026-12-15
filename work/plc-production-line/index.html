@@ -13,93 +13,17 @@
     <a class="skip-link" href="#case-content">Skip to case study</a>
     <header class="site-header is-scrolled"><div class="shell header-inner"><a class="brand" href="../../index.html" aria-label="Atharva Joshi, home"><span class="brand-mark" aria-hidden="true">AJ</span><span class="brand-copy"><strong>Atharva Joshi</strong><span>Mechanical engineer</span></span></a><button class="menu-button" type="button" aria-expanded="false" aria-controls="primary-navigation" data-menu-button><span class="menu-button-label">Menu</span><span class="menu-button-lines" aria-hidden="true"><i></i><i></i></span></button><nav class="primary-nav" id="primary-navigation" aria-label="Primary navigation" data-navigation><a href="../../index.html#selected-work">Projects</a><a href="../../index.html#experience">Experience</a><a href="../../index.html#contact">Contact</a><a class="nav-resume" href="../../assets/Atharva_Joshi_Resume.pdf" target="_blank" rel="noopener">Resume <span aria-hidden="true">↗</span></a></nav></div></header>
     <main id="case-content">
-      <section class="case-hero">
+      <section class="case-hero" id="run">
         <div class="shell">
           <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>/</span><a href="../">Work</a><span>/</span><span>PLC automation</span></nav>
-          <div class="case-hero-grid">
-            <div>
-              <p class="eyebrow">IE/ME 497 · Industrial automation</p>
-              <h1>PLC automated production line.</h1>
-              <p class="case-lede">Our team used three CODESYS controllers to run a punch, a pick-and-place arm and a color sorter in ProtoTwin. We cut 43 seconds from a ten-puck run by letting the stations work in parallel.</p>
-              <div class="hero-actions"><a class="button button-primary" href="#run">Watch the run ↓</a><a class="button button-secondary" target="_blank" rel="noopener" href="https://github.com/WarGodAKJ/plc-automated-production-line">GitHub ↗</a></div>
-            </div>
-            <figure class="case-cover is-contain"><img style="height:auto;aspect-ratio:auto;padding:0" src="../../assets/plc-run.webp" alt="Live CODESYS sorter ladder on the left and the ProtoTwin production line on the right"><figcaption>The sorter program running alongside the simulated line at 1:58.</figcaption></figure>
-          </div>
-        </div>
-      </section>
-      <section class="case-summary" aria-label="Scored simulation results">
-        <dl class="shell case-summary-grid"><div><dt>Serial run</dt><dd>280 seconds</dd></div><div><dt>Overlapping cycles</dt><dd>237 seconds</dd></div><div><dt>Operator interventions</dt><dd>0 in both runs</dd></div><div><dt>Course competition</dt><dd>Second place</dd></div></dl>
-      </section>
-      <section class="case-section is-white">
-        <div class="shell case-two-column">
-          <div class="case-section-heading">
-            <p class="eyebrow">Controller integration</p>
-            <h2>How the three stations coordinate</h2>
-            <p>I programmed and troubleshot ladder logic across all three stations and configured their OPC UA connections. When a handoff stalled, I traced the signal from the controller that wrote it to the one reading it and checked the motion in ProtoTwin.</p>
-            <p>Each SoftPLC scanned its program every 10 ms. A network update or physical move could take several scans, so each controller waited for confirmation before advancing.</p>
-            <a class="text-link" href="https://github.com/WarGodAKJ/plc-automated-production-line/tree/main/controls">CODESYS project files ↗</a>
-          </div>
-          <div class="case-prose stations">
-            <h3>Punch conveyor</h3>
-            <p>A seven-state sequence moves the puck to the press, lowers the punch and checks the lower limit. Once the punch reaches its upper limit again, the belt reverses. The controller holds the puck at pickup until the arm confirms it has lifted clear.</p>
-            <h3>Pick-and-place arm</h3>
-            <p>The arm uses twelve states to approach, grip the puck by suction, lift it and place it on the sorting belt. For each move, the controller sends one request and watches the motion signal turn on and then off. That distinction matters because a stationary arm could still be waiting for its command.</p>
-            <h3>Color sorter</h3>
-            <p>The sorter stores the detected color and uses the pre-sort beam as a reference for belt travel. Each color has its own timer sequence to fire the correct piston. The sorter stays busy until the puck clears its chute.</p>
-            <a class="text-link" href="https://github.com/WarGodAKJ/plc-automated-production-line/blob/main/docs/controls.md">Station sequences and signal ownership ↗</a>
-          </div>
-        </div>
-        <div class="shell case-two-column is-spaced">
-          <div class="case-prose">
-            <h3>Timing the diverters</h3>
-            <p>Our early sorter counted encoder pulses. In the scored run we used timers. The white branch has a 100 ms on-delay, the red 780 ms and the blue 1,750 ms. An off-delay in each branch holds the signal after the beam clears, so adding the two presets would overstate the travel delay.</p>
-          </div>
-          <figure class="case-figure"><img src="../../assets/plc-sorter.png" loading="lazy" alt="White, blue and red ladder branches with individual off-delay and on-delay timers"><figcaption>Live CODESYS ladder at 1:58. Each branch drives a separate diverter piston.</figcaption></figure>
-        </div>
-      </section>
-      <section class="case-section">
-        <div class="shell case-two-column">
-          <div class="case-section-heading">
-            <p class="eyebrow">Loading rule</p>
-            <h2>When can the press start again?</h2>
-            <p>In the first run, the press waited for the previous puck to reach its chute. We moved the loading trigger to the sorter’s entry photo-gate. That let the press start work as soon as the arm placed a puck on the belt.</p>
-            <p>The arm still needed a separate ready signal from the sorter before it could deliver another puck. That kept the two stations working in parallel without feeding a busy belt.</p>
-          </div>
-          <figure class="case-figure"><img src="../../assets/plc-cycle.png" loading="lazy" alt="The red puck moves from the press to the sorting belt as a new white puck enters the press."><figcaption>At 2:03, the white puck is at the press while the red puck is still on the sorter.</figcaption></figure>
-        </div>
-        <div class="shell case-two-column is-spaced">
-          <div class="case-section-heading"><p class="eyebrow">Scored runs</p><h2>18.1% higher throughput</h2>
-            <p>Both attempts processed ten pucks without operator intervention. Starting the next puck earlier saved 43 seconds per batch, a 15.4% reduction in elapsed time.</p>
-            <a class="text-link" href="https://github.com/WarGodAKJ/plc-automated-production-line/blob/main/docs/performance.md">Performance calculations ↗</a>
-          </div>
-          <div class="case-prose results">
-            <table aria-label="Ten-puck simulation results">
-              <thead><tr><th scope="col">Load next puck</th><th scope="col">At chute exit</th><th scope="col">At sorter entry</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">Batch time</th><td>280 s</td><td>237 s</td></tr>
-                <tr><th scope="row">Time per output</th><td>28.0 s</td><td>23.7 s</td></tr>
-                <tr><th scope="row">Pucks per minute</th><td>2.143</td><td>2.532</td></tr>
-                <tr><th scope="row">Interventions</th><td>0</td><td>0</td></tr>
-              </tbody>
-            </table>
-            <p>For a ten-puck batch, throughput is 600 divided by elapsed seconds. That inverse relationship explains why the percentage gain in throughput exceeds the reduction in batch time.</p>
-            <details><summary>How long did one puck spend on the line?</summary>
-              <p>We averaged one output every 23.7 seconds. Individual pucks could take longer because their cycles overlapped. We didn’t record individual arrival and exit times.</p>
-              <p>Using Little’s Law, I multiplied the output rate of 10/237 pucks per second by two estimates of time on the line. The score sheet’s 28 seconds gives 1.18 pucks in process on average. The presentation’s 30 seconds gives 1.27. Both estimates include the effects of starting and emptying a short batch.</p>
-            </details>
-          </div>
-        </div>
-      </section>
-      <section class="case-section is-dark" id="run">
-        <div class="shell">
-          <div class="case-section-heading"><h2>Ten pucks in 237 seconds</h2>
-            <p>The silent recording shows the sorter logic alongside ProtoTwin. The scored run takes 3:57 of the 4:03 recording.</p></div>
+          <h1>PLC automated production line</h1>
+          <p class="case-lede">Our team used three CODESYS controllers to run a simulated production line in ProtoTwin. We processed ten pucks in 237 seconds without operator intervention.</p>
+          <video poster="../../assets/plc-run.webp" controls playsinline preload="metadata" aria-label="Ten-puck simulation with live ladder logic" src="../../assets/plc-10-pucks.mp4"></video>
           <div class="moments" hidden>
             <button data-time="102">1:42 · Punch</button>
             <button data-time="118">1:58 · Transfer</button>
             <button data-time="123">2:03 · Overlap</button>
           </div>
-          <video style="display:block;width:100%;max-height:75vh;margin:28px auto" poster="../../assets/plc-run.webp" controls playsinline preload="metadata" aria-label="Ten-puck simulation with live ladder logic" src="../../assets/plc-10-pucks.mp4"></video>
           <script>
             const recording = document.querySelector('#run video');
             const moments = document.querySelector('.moments');
@@ -130,9 +54,59 @@
             }
             moments.hidden = false;
           </script>
-          <a class="text-link" style="color:white" href="https://github.com/WarGodAKJ/plc-automated-production-line/blob/main/media/10-pucks.mp4">Original recording on GitHub ↗</a>
+          <p class="recording">The silent recording shows CODESYS and ProtoTwin side by side. The scored run takes 3:57 of the 4:03 video. <a href="https://github.com/WarGodAKJ/plc-automated-production-line/blob/main/media/10-pucks.mp4">Original recording ↗</a></p>
         </div>
       </section>
+      <nav class="shell contents" aria-label="Project sections">
+        <a href="#loading">Loading rule</a>
+        <a href="#results">Results</a>
+        <a href="#stations">Stations</a>
+        <a href="https://github.com/WarGodAKJ/plc-automated-production-line">GitHub ↗</a>
+      </nav>
+      <article class="shell report">
+        <section id="loading">
+          <h2>When can the press start again?</h2>
+          <p>In our first run, the press sat idle while the sorter carried each puck to its chute. We changed the loading rule so the next punch cycle started as soon as a puck broke the beam at the sorter entrance.</p>
+          <p>The arm still waited for a separate signal before placing another puck on the belt. That gave the press a head start while the sorter finished the previous part.</p>
+          <figure class="case-figure"><img src="../../assets/plc-cycle.png" loading="lazy" alt="The red puck moves from the press to the sorting belt as a new white puck enters the press."><figcaption>At 2:03, the white puck is at the press while the red puck is still on the sorter.</figcaption></figure>
+        </section>
+        <section id="results">
+          <h2>18.1% higher throughput</h2>
+          <p>Overlapping the two cycles saved 43 seconds per ten-puck batch. Both runs finished without operator intervention. Our team placed second in the IE/ME 497 competition.</p>
+          <table aria-label="Ten-puck simulation results">
+              <thead><tr><th scope="col">Load next puck</th><th scope="col">At chute exit</th><th scope="col">At sorter entry</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Batch time</th><td>280 s</td><td>237 s</td></tr>
+                <tr><th scope="row">Time per output</th><td>28.0 s</td><td>23.7 s</td></tr>
+                <tr><th scope="row">Pucks per minute</th><td>2.143</td><td>2.532</td></tr>
+                <tr><th scope="row">Interventions</th><td>0</td><td>0</td></tr>
+              </tbody>
+            </table>
+          <p>Batch time fell by 15.4%. Because throughput is the number of completed pucks divided by elapsed time, the same change raised output from 2.14 to 2.53 pucks per minute.</p>
+          <details><summary>How long did one puck spend on the line?</summary>
+              <p>We averaged one output every 23.7 seconds. Individual pucks could take longer because their cycles overlapped. We didn’t record individual arrival and exit times.</p>
+              <p>Using Little’s Law, I multiplied the output rate of 10/237 pucks per second by two estimates of time on the line. The score sheet’s 28 seconds gives 1.18 pucks in process on average. The presentation’s 30 seconds gives 1.27. Both estimates include the effects of starting and emptying a short batch.</p>
+            </details>
+          <a class="text-link" href="https://github.com/WarGodAKJ/plc-automated-production-line/blob/main/docs/performance.md">Performance calculations ↗</a>
+        </section>
+        <section id="stations">
+          <h2>How the three stations work together</h2>
+          <p>I programmed ladder logic across all three stations and configured their OPC UA connections. When a handoff stalled, I traced the signal between controllers and compared the live logic with the motion in ProtoTwin.</p>
+          <p>Each controller ran a scan every 10 ms. A message or a move could take several scans, so the controllers waited for confirmation before advancing.</p>
+          <ol>
+            <li><h3>Punch conveyor</h3>
+              <p>A seven-state sequence moves the puck under the punch and checks the limits on its downstroke and return. Once the punch reaches the upper limit, the belt reverses and holds the puck at pickup until the arm lifts it clear.</p></li>
+            <li><h3>Pick-and-place arm</h3>
+              <p>The arm uses twelve states to pick up the puck by suction and transfer it to the sorter. After each move request, the controller waits for the motion signal to turn on and then off. That distinguishes a completed move from a command the arm hasn’t received yet.</p></li>
+            <li><h3>Color sorter</h3>
+              <p>The sorter stores the puck’s color and uses a photo-gate to track its progress toward the matching chute. Once the puck clears the chute, the sorter tells the arm it can accept another part.</p></li>
+          </ol>
+          <div class="sources">
+            <a class="text-link" href="https://github.com/WarGodAKJ/plc-automated-production-line/blob/main/docs/controls.md">Station logic and signals ↗</a>
+            <a class="text-link" href="https://github.com/WarGodAKJ/plc-automated-production-line/tree/main/controls">CODESYS project files ↗</a>
+          </div>
+        </section>
+      </article>
       <section class="case-next"><div class="shell case-next-inner"><h2>SpotMicro quadruped</h2><a class="button button-light" href="../spotmicro/">View next project →</a></div></section>
     </main>
     <footer class="site-footer"><div class="shell footer-inner"><p>© <span data-current-year></span> Atharva Joshi</p><p>Mechanical engineering · Product development · Mechatronics</p><a href="../">All work ↑</a></div></footer>

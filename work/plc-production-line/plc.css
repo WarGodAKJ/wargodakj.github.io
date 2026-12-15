@@ -1,8 +1,31 @@
-.case-figure { align-self:center; margin:0; }
-.case-figure img { width:100%; height:auto; aspect-ratio:auto; object-fit:contain; }
-.case-section-heading .text-link,.stations .text-link { margin-top:22px; }
-.stations h3:not(:first-child) { margin-top:32px; }
-.results { min-width:0; }
+#case-content .shell:not(.case-next-inner) { max-width:880px; }
+#run { padding-block:32px; }
+#run .breadcrumb { margin-bottom:24px; }
+#run h1 { max-width:none; font-size:clamp(34px,4.2vw,54px); text-wrap:balance; }
+#run .case-lede { margin-top:16px; max-width:74ch; color:#dbe4e7; }
+#run video { display:block; width:100%; aspect-ratio:16/9; margin-top:28px; background:#10191e; }
+.recording { font-size:14px; color:#ccd7db; margin:8px 0 0; }
+.recording a { color:white; text-decoration:underline; }
+.contents,.sources { display:flex; align-items:center; flex-wrap:wrap; gap:0 24px; }
+.contents { border-bottom:1px solid var(--line); padding-block:10px; }
+.contents a,.report a { display:inline-flex; align-items:center; min-height:44px; font-weight:600; }
+.contents a:last-child { margin-left:auto; color:var(--orange-dark); }
+.contents a:hover { text-decoration:underline; }
+.report section { padding-block:clamp(40px,6vw,72px); }
+.report section+section { border-top:1px solid #aeb7b8; }
+.report h2 { font-size:clamp(29px,4vw,46px); line-height:1.12; letter-spacing:-.04em; margin:0 0 24px; text-wrap:balance; }
+.report p { max-width:68ch; color:var(--ink-soft); margin:14px 0; font-size:clamp(16px,1.4vw,18px); }
+.report figure,.report table { margin:30px 0 0; }
+.report details { margin:20px 0 12px; border-block:1px solid var(--line); }
+.report ol { margin:32px 0 20px; padding:0; list-style-position:inside; }
+.report li { padding:22px 0 10px; border-top:1px solid var(--line); }
+.report li::marker { color:var(--orange-dark); font-weight:700; font-size:22px; }
+.report h3 { display:inline; font-size:23px; letter-spacing:-.025em; }
+@media(max-width:520px){
+  .contents { gap:0 12px; font-size:14px; }
+  #run .moments { gap:0 12px; }
+  #run .moments button { font-size:14px; }
+}
 table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
 th,td { padding:14px 6px; border-bottom:1px solid var(--line); text-align:right; }
 th:first-child { text-align:left; padding-left:0; }
