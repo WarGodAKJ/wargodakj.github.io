@@ -242,7 +242,8 @@
 .past-employers{display:flex;gap:24px;align-items:center;margin-top:24px;color:#c1d2d7;font-size:15px}
 .past-employers a{display:flex;align-items:center;min-height:44px}
 .past-employers img{width:100px;height:32px;object-fit:contain}
-.past-employers a:first-of-type img{width:59px;clip-path:inset(1px 1px round 3px)}
+/* The TE artwork has 1px of transparent padding on each edge at this scale. */
+.past-employers a:first-of-type img{width:auto;height:34px;clip-path:inset(1px round 3px)}
 .past-employers a:last-child img{background:#fff;padding:4px 5px;width:95px;border-radius:3px}
 .past-employers a:hover img{opacity:.85}
 @media(max-width:1000px){
