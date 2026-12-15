@@ -30,6 +30,8 @@
     <script type="module" src="hero-gears.js?v=copper-20261108"></script>
     <script type="module" src="hero-portrait.js?v=mobile-hero-20261127"></script>
     <script type="module" src="hero-scroll.js?v=scroll-sparks-20261108"></script>
+    <link rel="stylesheet" href="theme.css">
+    <script src="theme.js"></script>
   </head>
   <body class="portfolio-home">
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -55,6 +57,12 @@
           <a href="#contact">Contact</a>
           <a class="nav-resume" href="assets/Atharva_Joshi_Resume.pdf" target="_blank" rel="noopener">Resume <span aria-hidden="true">↗</span></a>
         </nav>
+        <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
+            <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+          </svg>
+        </button>
       </div>
     </header>
 
@@ -62,13 +70,11 @@
       <section class="hero" id="top" aria-labelledby="hero-title">
         <div class="shell hero-grid">
           <div class="hero-copy" id="about">
-            <p class="eyebrow">Seeking full-time Mechanical Engineering roles · <span class="hero-availability-date">Available Feb 2027</span></p>
+            <p class="eyebrow">Available for full-time work · February 2027</p>
             <h1 id="hero-title">Atharva <span>Joshi</span></h1>
-            <p class="hero-specialty">Mechanical design, product development, and mechatronics.</p>
-            <p class="hero-lede">I’m completing a B.S. in Mechanical Engineering with a Mechatronics minor at Penn State. My work includes connector design, test fixtures, robotics, and engineering analysis.</p>
-            <p class="hero-mobile hero-mobile-role">Mechanical design &amp; mechatronics</p>
-            <p class="hero-mobile hero-mobile-availability">Seeking full-time roles · <span class="hero-availability-date">Available Feb 2027</span></p>
-            <p class="hero-mobile hero-mobile-summary">My work includes connector design, test fixtures, and a quadruped robot that adjusts its legs on a tilting surface.</p>
+            <p class="hero-mobile hero-mobile-role">Mechanical engineering</p>
+            <p class="hero-mobile hero-mobile-availability">Available February 2027</p>
+            <p class="career-objective">I’m looking for an entry-level role in product development, manufacturing or mechatronics.</p>
             <div class="hero-actions">
               <a class="button button-primary" href="#selected-work"><span class="hero-project-label">View selected projects</span><span class="hero-mobile">View projects</span> <span aria-hidden="true">↓</span></a>
               <a class="button button-secondary" href="assets/Atharva_Joshi_Resume.pdf" target="_blank" rel="noopener">Resume <span aria-hidden="true">↗</span></a>
@@ -83,6 +89,7 @@
               <div>
                 <dt>Education</dt>
                 <dd>B.S. Mechanical Engineering
+                  <span class="hero-school">Minor in Mechatronics</span>
                   <span class="hero-school">Penn State University</span>
                 </dd>
               </div>
@@ -156,10 +163,6 @@
 
       <section class="section workbench" id="try-robot" aria-labelledby="workbench-title">
         <div class="shell">
-          <dl class="hero-mobile mobile-profile" aria-label="Current profile">
-            <div><dt>Education</dt><dd>B.S. Mechanical Engineering <span>Penn State University</span></dd></div>
-            <div><dt>Graduation</dt><dd>December 2026</dd></div>
-          </dl>
           <div class="robot-project-intro">
             <figure class="robot-project-photo">
               <a href="work/spotmicro/" aria-label="Read about my SpotMicro robot project"><img src="assets/spotmicro-robot.png" alt="My physical SpotMicro quadruped with its twelve servos, electronics, and wiring" width="1448" height="1086" loading="lazy"></a>
@@ -222,11 +225,11 @@
               <div class="experience-logo"><img src="assets/amphenol-cs-logo.png" alt="Amphenol Communications Solutions" loading="lazy"></div>
               <div class="experience-meta">
                 <span>2025</span>
-                <span>Mechanical Integrity Intern</span>
+                <span>Mechanical Integrity Engineering Intern</span>
               </div>
               <div>
                 <h3>Amphenol Communications Solutions</h3>
-                <p>Designed vibration-fixture hardware, supported qualification testing, analyzed torque failures, and improved reliability-reporting workflows.</p>
+                <p>I designed a fixture for shock and vibration testing, traced a fastening failure to screw length and automated qualification reports in Overleaf.</p>
                 <ul class="inline-tags" aria-label="Amphenol skills">
                   <li>Fixture design</li><li>Root-cause analysis</li><li>Qualification</li>
                 </ul>
