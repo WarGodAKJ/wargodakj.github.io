@@ -103,11 +103,30 @@
           <script>
             const recording = document.querySelector('#run video');
             const moments = document.querySelector('.moments');
+            let localCopy;
+            let request = 0;
+            async function jumpTo(time) {
+              const latest = ++request;
+              // Simple static servers can play MP4 files without supporting byte ranges.
+              if (!recording.seekable.length || recording.seekable.end(0) < time) {
+                localCopy ??= fetch(recording.src, {cache: 'no-store'}).then(response => {
+                  if (!response.ok) throw new Error('Video unavailable');
+                  return response.blob();
+                }).then(blob => new Promise((resolve, reject) => {
+                  recording.onloadedmetadata = resolve;
+                  recording.onerror = reject;
+                  recording.preload = 'auto';
+                  recording.src = URL.createObjectURL(blob);
+                  recording.load();
+                }));
+                await localCopy;
+              }
+              if (latest !== request) return;
+              recording.currentTime = time;
+              await recording.play();
+            }
             for (const button of moments.children) {
-              button.onclick = () => {
-                recording.currentTime = Number(button.dataset.time);
-                recording.play().catch(() => recording.focus());
-              };
+              button.onclick = () => jumpTo(Number(button.dataset.time)).catch(() => recording.focus());
             }
             moments.hidden = false;
           </script>
