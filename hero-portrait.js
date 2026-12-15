@@ -45,7 +45,7 @@ if (frame) {
     if (manual && pointerType === 'touch') touchUntil = Date.now()+4000;
     render();
     if (manual) status.textContent = showingWork
-      ? (compact.matches ? projects[projectIndex].dataset.projectLabel : 'Selected projects: SpotMicro, connector design, and thermal analysis.')
+      ? (compact.matches ? projects[projectIndex].dataset.projectLabel : 'Selected projects: SpotMicro, connector design, and PLC automation.')
       : 'Portrait of Atharva Joshi.';
     if (reduced.matches) return;
     clearTimeout(transitionTimer);

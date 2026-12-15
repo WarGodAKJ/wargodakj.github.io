@@ -1,0 +1,16 @@
+.case-figure { align-self:center; margin:0; }
+.case-figure img { width:100%; height:auto; aspect-ratio:auto; object-fit:contain; }
+.case-section-heading .text-link,.stations .text-link { margin-top:22px; }
+.stations h3:not(:first-child) { margin-top:32px; }
+.results { min-width:0; }
+table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+th,td { padding:14px 6px; border-bottom:1px solid var(--line); text-align:right; }
+th:first-child { text-align:left; padding-left:0; }
+td:last-child { color:var(--steel-dark); font-weight:700; }
+summary { cursor:pointer; padding:16px 0; font-weight:700; }
+.moments:not([hidden]) { display:flex; flex-wrap:wrap; gap:4px 24px; margin-top:18px; }
+.moments button { background:none; border:0; padding:0; color:#efaa87; min-height:44px; cursor:pointer; font:600 16px var(--sans); text-decoration:underline; text-underline-offset:5px; }
+@media(max-width:520px) {
+  table { font-size:14px; line-height:1.35; }
+  th,td { padding:12px 4px; }
+}
