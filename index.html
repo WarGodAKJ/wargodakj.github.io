@@ -199,14 +199,16 @@
           <div class="experience-intro">
             <p class="eyebrow">Professional background</p>
             <h2 id="experience-title">Experience.</h2>
-            <p>Connector product development, mechanical reliability and fabrication equipment maintenance.</p>
-          </div>
-
-          <div class="experience-controls" hidden>
-            <button type="button" aria-controls="roles" aria-label="Previous experience" disabled>←</button>
-            <input type="range" min="1" max="2" value="1" aria-label="Experience position" aria-controls="roles">
-            <span aria-live="polite"></span>
-            <button type="button" aria-controls="roles" aria-label="Next experience">→</button>
+            <div class="experience-controls" hidden>
+              <button type="button" aria-controls="roles" aria-label="Previous experience" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+              </button>
+              <input type="range" min="1" max="2" value="1" aria-label="Experience position" aria-controls="roles">
+              <span class="portrait-sr-only" aria-live="polite"></span>
+              <button type="button" aria-controls="roles" aria-label="Next experience">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+              </button>
+            </div>
           </div>
           <div class="experience-list" id="roles" tabindex="0" role="region" aria-label="Employment history">
             <article class="experience-item">

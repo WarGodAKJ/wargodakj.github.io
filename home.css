@@ -282,20 +282,41 @@
 }
 .experience-list::-webkit-scrollbar{display:none}
 .experience-item{min-width:0;scroll-snap-align:start}
+.experience-intro{
+  display:grid;grid-template-columns:1fr auto;align-items:center;
+}
+.experience-intro .eyebrow{grid-column:1/-1}
 .experience-controls:not([hidden]){
-  display:flex;align-items:center;gap:14px;justify-self:end;margin:-16px 0 -22px;
-  color:var(--white);font-variant-numeric:tabular-nums;font-size:14px;
+  display:flex;align-items:center;color:var(--white);margin-right:-10px;
 }
 .experience-controls button{
-  height:44px;width:44px;border:1px solid #73919c;background:none;
-  color:inherit;font-size:24px;line-height:1;cursor:pointer;border-radius:4px;
+  display:grid;place-items:center;width:44px;height:44px;
+  padding:0;border:none;background:none;color:inherit;cursor:pointer;
 }
-.experience-controls button:disabled{opacity:.4;cursor:default}
-.experience-controls button:enabled:hover{color:#efaa87;border-color:currentColor}
-.experience-controls input{accent-color:#efaa87;cursor:pointer;width:120px;height:44px;margin:0}
+.experience-controls svg{
+  width:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
+}
+.experience-controls button:disabled{opacity:.35;cursor:default}
+.experience-controls button:enabled:hover{color:#efaa87}
+.experience-controls input{
+  appearance:none;width:96px;height:44px;margin:0;padding:0;border:0;
+  background:linear-gradient(#657b83,#657b83) center/100% 2px no-repeat;
+  cursor:pointer;--segment:48px;
+}
+.experience-controls input::-webkit-slider-thumb{
+  appearance:none;width:var(--segment);height:4px;border-radius:3px;background:#efaa87;
+}
+.experience-controls input::-moz-range-thumb{
+  width:var(--segment);height:4px;border:0;border-radius:3px;background:#efaa87;
+}
+.experience-controls :focus-visible{outline:2px solid #efaa87;outline-offset:1px}
 @media(max-width:760px){
+  .experience-layout{gap:24px}
   .experience-list{grid-auto-columns:100%;gap:16px}
   .experience-meta{grid-template-columns:1fr}
-  .experience-controls:not([hidden]){justify-self:stretch;gap:12px}
-  .experience-controls input{flex:1;min-width:0}
+  .experience-controls input{width:54px;--segment:18px}
+}
+@media(max-width:360px){
+  .experience-controls input{width:36px;--segment:12px}
+  .experience-intro h2{font-size:28px}
 }
